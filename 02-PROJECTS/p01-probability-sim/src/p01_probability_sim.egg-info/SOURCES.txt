@@ -1,0 +1,10 @@
+README.md
+pyproject.toml
+src/p01_probability_sim.egg-info/PKG-INFO
+src/p01_probability_sim.egg-info/SOURCES.txt
+src/p01_probability_sim.egg-info/dependency_links.txt
+src/p01_probability_sim.egg-info/entry_points.txt
+src/p01_probability_sim.egg-info/requires.txt
+src/p01_probability_sim.egg-info/top_level.txt
+src/p01_sim/__init__.py
+tests/test_smoke.py

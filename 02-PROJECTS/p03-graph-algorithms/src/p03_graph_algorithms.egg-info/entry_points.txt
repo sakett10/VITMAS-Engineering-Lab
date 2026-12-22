@@ -1,0 +1,2 @@
+[console_scripts]
+p03-graph = p03_graph.cli:main

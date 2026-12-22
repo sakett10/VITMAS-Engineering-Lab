@@ -1,0 +1,2 @@
+[console_scripts]
+p04-env = p04_env.cli:main

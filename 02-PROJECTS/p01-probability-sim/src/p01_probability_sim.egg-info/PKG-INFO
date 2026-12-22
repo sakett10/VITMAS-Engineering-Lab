@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: p01-probability-sim
+Version: 0.1.0
+Summary: VITMAS Task 1 Probability Simulation Laboratory
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: numpy>=1.26
+Requires-Dist: scipy>=1.11
+Requires-Dist: matplotlib>=3.8
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+
+# P01: Probability Simulation Laboratory
+
+Status: **M0-clean scaffold** — verify VITMAS PDF requirements before implementation.

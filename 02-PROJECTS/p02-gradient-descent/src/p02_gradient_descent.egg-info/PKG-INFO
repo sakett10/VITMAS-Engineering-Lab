@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: p02-gradient-descent
+Version: 0.1.0
+Summary: VITMAS P02 Gradient Descent Laboratory (Pass 1 Baseline)
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: numpy>=1.26
+Requires-Dist: scipy>=1.11
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+
+# P02: Gradient Descent Laboratory
+
+Status: **M0-clean scaffold** — verify VITMAS PDF requirements before implementation.

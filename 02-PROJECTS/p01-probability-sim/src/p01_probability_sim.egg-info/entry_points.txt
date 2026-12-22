@@ -1,0 +1,2 @@
+[console_scripts]
+p01-sim = p01_sim.cli:main

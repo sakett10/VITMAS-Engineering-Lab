@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: p04-env-intelligence
+Version: 0.1.0
+Summary: VITMAS P04 Explainable Environmental Intelligence (Pass 1 Baseline)
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: numpy>=1.26
+Requires-Dist: scipy>=1.11
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+
+# P04: Explainable Environmental Intelligence
+
+Status: **M0-clean scaffold** — verify VITMAS PDF requirements before implementation.

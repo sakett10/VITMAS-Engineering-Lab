@@ -1,0 +1,649 @@
+{
+  "metadata": {
+    "spec_status": "UNVERIFIED_SPEC",
+    "seed": 42,
+    "child_seeds": {
+      "undirected_connected": 16138347438539916964,
+      "directed_non_negative": 134183728835869882,
+      "small_mst_oracle": 11601846009883706861,
+      "scaling_suite": 3747978530954135749
+    }
+  },
+  "oracle_checks": {
+    "undirected_shortest_path_parity": true,
+    "directed_shortest_path_parity": true,
+    "undirected_mst_parity": true,
+    "small_mst_brute_force_parity": true,
+    "disconnected_forest_parity": true,
+    "signed_bellman_ford_scipy_parity": true,
+    "negative_cycle_detected": true,
+    "scaling_suite_parity": true
+  },
+  "scaling_benchmarks": [
+    {
+      "num_nodes": 10,
+      "num_edges": 21,
+      "mst_weight": 59.167500000000004,
+      "shortest_path_parity": true,
+      "mst_parity": true
+    },
+    {
+      "num_nodes": 25,
+      "num_edges": 110,
+      "mst_weight": 101.2425,
+      "shortest_path_parity": true,
+      "mst_parity": true
+    },
+    {
+      "num_nodes": 50,
+      "num_edges": 455,
+      "mst_weight": 108.11169999999998,
+      "shortest_path_parity": true,
+      "mst_parity": true
+    },
+    {
+      "num_nodes": 75,
+      "num_edges": 1008,
+      "mst_weight": 137.25750000000002,
+      "shortest_path_parity": true,
+      "mst_parity": true
+    },
+    {
+      "num_nodes": 100,
+      "num_edges": 1774,
+      "mst_weight": 163.72159999999997,
+      "shortest_path_parity": true,
+      "mst_parity": true
+    }
+  ],
+  "fixtures": {
+    "undirected_connected": {
+      "num_nodes": 12,
+      "num_edges": 27,
+      "components": {
+        "components": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        ],
+        "component_count": 1,
+        "is_connected": true
+      },
+      "dijkstra": {
+        "algorithm": "dijkstra",
+        "source": 0,
+        "distances": {
+          "0": 0.0,
+          "1": 13.892,
+          "2": 11.9852,
+          "3": 11.6141,
+          "4": 9.5583,
+          "5": 15.642199999999999,
+          "6": 17.9252,
+          "7": 12.625,
+          "8": 12.6364,
+          "9": 13.4155,
+          "10": 20.284100000000002,
+          "11": 11.3478
+        },
+        "predecessors": {
+          "0": null,
+          "1": 4,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 8,
+          "6": 5,
+          "7": 11,
+          "8": 0,
+          "9": 4,
+          "10": 6,
+          "11": 4
+        },
+        "unreachable_nodes": []
+      },
+      "kruskal_mst": {
+        "algorithm": "kruskal",
+        "edges": [
+          {
+            "u": 7,
+            "v": 11,
+            "weight": 1.2772
+          },
+          {
+            "u": 2,
+            "v": 3,
+            "weight": 1.7078
+          },
+          {
+            "u": 4,
+            "v": 11,
+            "weight": 1.7895
+          },
+          {
+            "u": 5,
+            "v": 6,
+            "weight": 2.283
+          },
+          {
+            "u": 6,
+            "v": 10,
+            "weight": 2.3589
+          },
+          {
+            "u": 9,
+            "v": 11,
+            "weight": 2.4877
+          },
+          {
+            "u": 5,
+            "v": 8,
+            "weight": 3.0058
+          },
+          {
+            "u": 3,
+            "v": 8,
+            "weight": 4.0617
+          },
+          {
+            "u": 1,
+            "v": 4,
+            "weight": 4.3337
+          },
+          {
+            "u": 1,
+            "v": 5,
+            "weight": 5.0513
+          },
+          {
+            "u": 0,
+            "v": 4,
+            "weight": 9.5583
+          }
+        ],
+        "edge_count": 11,
+        "total_weight": 37.9149,
+        "is_spanning_tree": true,
+        "component_count": 1
+      },
+      "prim_mst": {
+        "algorithm": "prim",
+        "edges": [
+          {
+            "u": 0,
+            "v": 4,
+            "weight": 9.5583
+          },
+          {
+            "u": 4,
+            "v": 11,
+            "weight": 1.7895
+          },
+          {
+            "u": 7,
+            "v": 11,
+            "weight": 1.2772
+          },
+          {
+            "u": 9,
+            "v": 11,
+            "weight": 2.4877
+          },
+          {
+            "u": 1,
+            "v": 4,
+            "weight": 4.3337
+          },
+          {
+            "u": 1,
+            "v": 5,
+            "weight": 5.0513
+          },
+          {
+            "u": 5,
+            "v": 6,
+            "weight": 2.283
+          },
+          {
+            "u": 6,
+            "v": 10,
+            "weight": 2.3589
+          },
+          {
+            "u": 5,
+            "v": 8,
+            "weight": 3.0058
+          },
+          {
+            "u": 3,
+            "v": 8,
+            "weight": 4.0617
+          },
+          {
+            "u": 2,
+            "v": 3,
+            "weight": 1.7078
+          }
+        ],
+        "edge_count": 11,
+        "total_weight": 37.9149,
+        "is_spanning_tree": true,
+        "component_count": 1
+      },
+      "bfs": {
+        "algorithm": "bfs",
+        "source": 0,
+        "visit_order": [
+          0,
+          2,
+          3,
+          4,
+          7,
+          8,
+          11,
+          5,
+          1,
+          9,
+          6,
+          10
+        ],
+        "depths": {
+          "0": 0,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "7": 1,
+          "8": 1,
+          "11": 1,
+          "5": 2,
+          "1": 2,
+          "9": 2,
+          "6": 3,
+          "10": 3
+        },
+        "parents": {
+          "0": null,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "7": 0,
+          "8": 0,
+          "11": 0,
+          "5": 2,
+          "1": 3,
+          "9": 4,
+          "6": 5,
+          "10": 1
+        }
+      },
+      "dfs": {
+        "algorithm": "dfs",
+        "source": 0,
+        "visit_order": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          7,
+          9,
+          11,
+          5,
+          6,
+          10,
+          8
+        ],
+        "depths": {
+          "0": 0,
+          "11": 7,
+          "8": 5,
+          "7": 5,
+          "4": 4,
+          "3": 2,
+          "2": 1,
+          "5": 4,
+          "1": 3,
+          "10": 6,
+          "9": 6,
+          "6": 5
+        },
+        "parents": {
+          "0": null,
+          "11": 9,
+          "8": 5,
+          "7": 4,
+          "4": 1,
+          "3": 2,
+          "2": 0,
+          "5": 1,
+          "1": 3,
+          "10": 6,
+          "9": 7,
+          "6": 5
+        }
+      }
+    },
+    "directed_non_negative": {
+      "num_nodes": 10,
+      "num_edges": 35,
+      "dijkstra": {
+        "algorithm": "dijkstra",
+        "source": 0,
+        "distances": {
+          "0": 0.0,
+          "1": 5.6271,
+          "2": 8.8324,
+          "3": 6.2605,
+          "4": 10.6301,
+          "5": 8.042200000000001,
+          "6": 7.8818,
+          "7": 11.6204,
+          "8": 3.5214,
+          "9": 1.8453
+        },
+        "predecessors": {
+          "0": null,
+          "1": 0,
+          "2": 9,
+          "3": 1,
+          "4": 1,
+          "5": 9,
+          "6": 8,
+          "7": 6,
+          "8": 0,
+          "9": 0
+        },
+        "unreachable_nodes": []
+      },
+      "bellman_ford": {
+        "algorithm": "bellman_ford",
+        "source": 0,
+        "distances": {
+          "0": 0.0,
+          "1": 5.6271,
+          "2": 8.8324,
+          "3": 6.2605,
+          "4": 10.6301,
+          "5": 8.042200000000001,
+          "6": 7.8818,
+          "7": 11.6204,
+          "8": 3.5214,
+          "9": 1.8453
+        },
+        "predecessors": {
+          "0": null,
+          "1": 0,
+          "2": 9,
+          "3": 1,
+          "4": 1,
+          "5": 9,
+          "6": 8,
+          "7": 6,
+          "8": 0,
+          "9": 0
+        },
+        "unreachable_nodes": []
+      },
+      "bfs": {
+        "algorithm": "bfs",
+        "source": 0,
+        "visit_order": [
+          0,
+          1,
+          2,
+          8,
+          9,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "depths": {
+          "0": 0,
+          "1": 1,
+          "2": 1,
+          "8": 1,
+          "9": 1,
+          "3": 2,
+          "4": 2,
+          "5": 2,
+          "6": 2,
+          "7": 2
+        },
+        "parents": {
+          "0": null,
+          "1": 0,
+          "2": 0,
+          "8": 0,
+          "9": 0,
+          "3": 1,
+          "4": 1,
+          "5": 2,
+          "6": 8,
+          "7": 9
+        }
+      },
+      "dfs": {
+        "algorithm": "dfs",
+        "source": 0,
+        "visit_order": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4,
+          8,
+          6,
+          7,
+          9
+        ],
+        "depths": {
+          "0": 0,
+          "9": 7,
+          "8": 6,
+          "2": 3,
+          "1": 1,
+          "4": 5,
+          "3": 2,
+          "7": 8,
+          "5": 4,
+          "6": 7
+        },
+        "parents": {
+          "0": null,
+          "9": 8,
+          "8": 4,
+          "2": 3,
+          "1": 0,
+          "4": 5,
+          "3": 1,
+          "7": 6,
+          "5": 2,
+          "6": 8
+        }
+      }
+    },
+    "small_mst_oracle": {
+      "num_nodes": 6,
+      "num_edges": 11,
+      "kruskal_weight": 21.7802,
+      "prim_weight": 21.7802,
+      "brute_force_weight": 21.7802,
+      "scipy_weight": 21.7802
+    },
+    "disconnected_graph": {
+      "num_nodes": 7,
+      "num_edges": 5,
+      "components": {
+        "components": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6
+          ]
+        ],
+        "component_count": 3,
+        "is_connected": false
+      },
+      "dijkstra_from_0": {
+        "algorithm": "dijkstra",
+        "source": 0,
+        "distances": {
+          "0": 0.0,
+          "1": 2.0,
+          "2": 5.5,
+          "3": 5.0,
+          "4": null,
+          "5": null,
+          "6": null
+        },
+        "predecessors": {
+          "0": null,
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "4": null,
+          "5": null,
+          "6": null
+        },
+        "unreachable_nodes": [
+          4,
+          5,
+          6
+        ]
+      },
+      "kruskal_forest": {
+        "algorithm": "kruskal",
+        "edges": [
+          {
+            "u": 2,
+            "v": 3,
+            "weight": 1.5
+          },
+          {
+            "u": 0,
+            "v": 1,
+            "weight": 2.0
+          },
+          {
+            "u": 1,
+            "v": 2,
+            "weight": 3.5
+          },
+          {
+            "u": 4,
+            "v": 5,
+            "weight": 4.0
+          }
+        ],
+        "edge_count": 4,
+        "total_weight": 11.0,
+        "is_spanning_tree": false,
+        "component_count": 3
+      },
+      "prim_forest": {
+        "algorithm": "prim",
+        "edges": [
+          {
+            "u": 0,
+            "v": 1,
+            "weight": 2.0
+          },
+          {
+            "u": 1,
+            "v": 2,
+            "weight": 3.5
+          },
+          {
+            "u": 2,
+            "v": 3,
+            "weight": 1.5
+          },
+          {
+            "u": 4,
+            "v": 5,
+            "weight": 4.0
+          }
+        ],
+        "edge_count": 4,
+        "total_weight": 11.0,
+        "is_spanning_tree": false,
+        "component_count": 3
+      }
+    },
+    "signed_and_negative_cycle": {
+      "signed_bellman_ford": {
+        "algorithm": "bellman_ford",
+        "source": 0,
+        "distances": {
+          "0": 0.0,
+          "1": 6.0,
+          "2": 7.0,
+          "3": 4.0,
+          "4": 6.0
+        },
+        "predecessors": {
+          "0": null,
+          "1": 0,
+          "2": 0,
+          "3": 2,
+          "4": 3
+        },
+        "unreachable_nodes": []
+      },
+      "negative_cycle_detected": true,
+      "negative_cycle_error": "Negative-weight cycle reachable from source 0 via edge (0, 1)"
+    },
+    "single_node": {
+      "components": {
+        "components": [
+          [
+            0
+          ]
+        ],
+        "component_count": 1,
+        "is_connected": true
+      },
+      "dijkstra": {
+        "algorithm": "dijkstra",
+        "source": 0,
+        "distances": {
+          "0": 0.0
+        },
+        "predecessors": {
+          "0": null
+        },
+        "unreachable_nodes": []
+      },
+      "kruskal_mst": {
+        "algorithm": "kruskal",
+        "edges": [],
+        "edge_count": 0,
+        "total_weight": 0.0,
+        "is_spanning_tree": true,
+        "component_count": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+README.md
+pyproject.toml
+src/p02_gd/__init__.py
+src/p02_gradient_descent.egg-info/PKG-INFO
+src/p02_gradient_descent.egg-info/SOURCES.txt
+src/p02_gradient_descent.egg-info/dependency_links.txt
+src/p02_gradient_descent.egg-info/entry_points.txt
+src/p02_gradient_descent.egg-info/requires.txt
+src/p02_gradient_descent.egg-info/top_level.txt
+tests/test_smoke.py

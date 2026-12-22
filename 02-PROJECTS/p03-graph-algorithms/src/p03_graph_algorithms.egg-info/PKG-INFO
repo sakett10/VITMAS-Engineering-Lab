@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: p03-graph-algorithms
+Version: 0.1.0
+Summary: VITMAS P03 Graph Algorithm Laboratory (Pass 1 Baseline)
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: numpy>=1.26
+Requires-Dist: scipy>=1.11
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+
+# P03: Graph Algorithm Laboratory
+
+Status: **M0-clean scaffold** — verify VITMAS PDF requirements before implementation.
