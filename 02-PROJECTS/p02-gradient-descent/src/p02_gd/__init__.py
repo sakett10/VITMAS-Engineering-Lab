@@ -1,5 +1,9 @@
 """P02 Gradient Descent Laboratory package."""
 
+from p02_gd.lr_scaling_study import (
+    plot_lr_scaling_comparison,
+    run_lr_and_scaling_study,
+)
 from p02_gd.objectives import (
     ConvexQuadraticObjective,
     GradientCheckResult,
@@ -44,8 +48,10 @@ __all__ = [
     "make_synthetic_linear_regression",
     "momentum_gd",
     "plot_convergence_curves",
+    "plot_lr_scaling_comparison",
     "plot_rosenbrock_trajectories",
     "run_benchmark_suite",
+    "run_lr_and_scaling_study",
     "sgd",
     "spawn_optimizer_rngs",
 ]

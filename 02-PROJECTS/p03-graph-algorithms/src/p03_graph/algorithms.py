@@ -463,6 +463,213 @@ def scipy_shortest_path_distances(graph: Graph, source: int) -> dict[int, float]
     return {v: float(dist_arr[v]) for v in range(graph.num_nodes)}
 
 
+@dataclass(frozen=True)
+class TopologicalSortResult:
+    """Topological ordering and cycle detection result for a directed graph."""
+
+    algorithm: str
+    has_cycle: bool
+    order: list[int]
+    visited_count: int
+
+    def to_dict(self) -> dict[str, Any]:
+        """Serialize topological sort result to native Python types."""
+        return {
+            "algorithm": self.algorithm,
+            "has_cycle": bool(self.has_cycle),
+            "order": [int(v) for v in self.order],
+            "visited_count": int(self.visited_count),
+        }
+
+
+def topological_sort_kahn(graph: Graph) -> TopologicalSortResult:
+    """Kahn's BFS-style in-degree topological sort (no external topo libraries).
+
+    Approach:
+      1. Compute in-degree for every vertex u in [0, V).
+      2. Push all zero-in-degree vertices onto a min-heap (deterministic tie-break).
+      3. Repeatedly pop the smallest ready vertex, append to order, and decrement
+         in-degrees of its outgoing neighbors; push any neighbor reaching 0.
+      4. If len(order) < V, at least one directed cycle exists.
+
+    Complexity:
+      - Time : O((V + E) log V) with deterministic min-heap (O(V + E) with FIFO queue).
+      - Space: O(V) auxiliary for in-degrees, heap, and output order.
+    """
+    if not graph.directed:
+        raise ValueError("topological_sort_kahn requires a directed graph")
+
+    n = graph.num_nodes
+    in_degree = [0] * n
+    for u in range(n):
+        for v, _ in graph.neighbors(u):
+            in_degree[v] += 1
+
+    ready: list[int] = [v for v in range(n) if in_degree[v] == 0]
+    heapq.heapify(ready)
+
+    order: list[int] = []
+    while ready:
+        u = heapq.heappop(ready)
+        order.append(u)
+        for v, _ in graph.neighbors(u):
+            in_degree[v] -= 1
+            if in_degree[v] == 0:
+                heapq.heappush(ready, v)
+
+    has_cycle = len(order) != n
+    return TopologicalSortResult(
+        algorithm="kahn_bfs",
+        has_cycle=has_cycle,
+        order=[] if has_cycle else order,
+        visited_count=len(order),
+    )
+
+
+def topological_sort_dfs(graph: Graph) -> TopologicalSortResult:
+    """Iterative 3-color DFS cycle detection and post-order topological sort.
+
+    Approach:
+      - State 0 = unvisited, 1 = visiting (on active recursion stack), 2 = visited.
+      - Any edge to a state-1 vertex witnesses a back-edge and thus a cycle.
+      - Reversing post-order emission yields a valid topological ordering when acyclic.
+
+    Complexity:
+      - Time : O(V + E) (sorted neighbor iteration from Graph.neighbors).
+      - Space: O(V) for color array, explicit stack, and post-order list.
+    """
+    if not graph.directed:
+        raise ValueError("topological_sort_dfs requires a directed graph")
+
+    n = graph.num_nodes
+    state = [0] * n
+    post_order: list[int] = []
+
+    for start in range(n):
+        if state[start] != 0:
+            continue
+        stack: list[tuple[int, int]] = [(start, 0)]
+        state[start] = 1
+        while stack:
+            u, phase = stack.pop()
+            if phase == 1:
+                state[u] = 2
+                post_order.append(u)
+                continue
+            stack.append((u, 1))
+            for v, _ in reversed(graph.neighbors(u)):
+                if state[v] == 1:
+                    return TopologicalSortResult(
+                        algorithm="dfs_3color",
+                        has_cycle=True,
+                        order=[],
+                        visited_count=len(post_order),
+                    )
+                if state[v] == 0:
+                    state[v] = 1
+                    stack.append((v, 0))
+
+    post_order.reverse()
+    return TopologicalSortResult(
+        algorithm="dfs_3color",
+        has_cycle=False,
+        order=post_order,
+        visited_count=len(post_order),
+    )
+
+
+def topological_sort(graph: Graph, method: str = "kahn") -> TopologicalSortResult:
+    """Run topological sort using 'kahn' (or 'bfs') or 'dfs'."""
+    key = method.lower().strip()
+    if key in {"kahn", "bfs", "kahn_bfs"}:
+        return topological_sort_kahn(graph)
+    if key in {"dfs", "dfs_3color"}:
+        return topological_sort_dfs(graph)
+    raise ValueError(f"Unsupported topological sort method {method!r}; use 'kahn' or 'dfs'")
+
+
+def _build_course_graph(num_courses: int, prerequisites: list[tuple[int, int]]) -> Graph | None:
+    """Build directed prerequisite graph (b -> a); return None immediately on self-loop."""
+    n = validate_positive_int("num_courses", num_courses)
+    seen_edges: set[tuple[int, int]] = set()
+    unique_edges: list[tuple[int, int, float]] = []
+    for pair in prerequisites:
+        if len(pair) != 2:
+            raise ValueError(f"Prerequisite pair must have length 2, got {pair!r}")
+        course, prereq = pair
+        c_idx = validate_vertex("course", course, n)
+        p_idx = validate_vertex("prereq", prereq, n)
+        if c_idx == p_idx:
+            return None
+        edge_key = (p_idx, c_idx)
+        if edge_key not in seen_edges:
+            seen_edges.add(edge_key)
+            unique_edges.append((p_idx, c_idx, 1.0))
+    return Graph(n, directed=True, edges=unique_edges)
+
+
+def can_finish_courses(
+    num_courses: int,
+    prerequisites: list[tuple[int, int]],
+    method: str = "kahn",
+) -> bool:
+    """LeetCode #207 (Course Schedule): return True iff prerequisite graph is a DAG.
+
+    Time Complexity : O(V + E) for DFS / O((V + E) log V) for deterministic Kahn.
+    Space Complexity: O(V + E) for adjacency lists and state/in-degree arrays.
+    """
+    graph = _build_course_graph(num_courses, prerequisites)
+    if graph is None:
+        return False
+    return not topological_sort(graph, method=method).has_cycle
+
+
+def find_course_order(
+    num_courses: int,
+    prerequisites: list[tuple[int, int]],
+    method: str = "kahn",
+) -> list[int]:
+    """LeetCode #210 (Course Schedule II): return valid course order or [] if cyclic."""
+    graph = _build_course_graph(num_courses, prerequisites)
+    if graph is None:
+        return []
+    res = topological_sort(graph, method=method)
+    return [] if res.has_cycle else res.order
+
+
+def _is_valid_topological_order(graph: Graph, order: list[int]) -> bool:
+    if len(order) != graph.num_nodes or set(order) != set(range(graph.num_nodes)):
+        return False
+    pos = {node: idx for idx, node in enumerate(order)}
+    for u in range(graph.num_nodes):
+        for v, _ in graph.neighbors(u):
+            if pos[u] >= pos[v]:
+                return False
+    return True
+
+
+def compare_topological_sort_methods(graph: Graph) -> dict[str, Any]:
+    """Compare Kahn (BFS) and 3-color DFS on the same directed graph."""
+    kahn_res = topological_sort_kahn(graph)
+    dfs_res = topological_sort_dfs(graph)
+    kahn_valid = (
+        kahn_res.has_cycle
+        if kahn_res.has_cycle
+        else _is_valid_topological_order(graph, kahn_res.order)
+    )
+    dfs_valid = (
+        dfs_res.has_cycle
+        if dfs_res.has_cycle
+        else _is_valid_topological_order(graph, dfs_res.order)
+    )
+    parity = (kahn_res.has_cycle == dfs_res.has_cycle) and kahn_valid and dfs_valid
+    return {
+        "kahn": kahn_res.to_dict(),
+        "dfs": dfs_res.to_dict(),
+        "parity": bool(parity),
+    }
+
+
 def _distances_match(d1: dict[int, float], d2: dict[int, float]) -> bool:
     if d1.keys() != d2.keys():
         return False
@@ -662,6 +869,33 @@ def run_benchmark_suite(seed: int = 42) -> dict[str, Any]:
     kr_single = kruskal_mst(g_single, require_connected=True)
     comp_single = connected_components(g_single)
 
+    # 7. Topological sort comparison (DAG vs cyclic Course Schedule #207)
+    g_dag = Graph(
+        6,
+        directed=True,
+        edges=[
+            (0, 1, 1.0),
+            (0, 2, 1.0),
+            (1, 3, 1.0),
+            (2, 3, 1.0),
+            (3, 4, 1.0),
+            (2, 5, 1.0),
+        ],
+    )
+    g_cyclic_courses = Graph(
+        4,
+        directed=True,
+        edges=[(0, 1, 1.0), (1, 2, 1.0), (2, 0, 1.0), (2, 3, 1.0)],
+    )
+    topo_dag_cmp = compare_topological_sort_methods(g_dag)
+    topo_cyc_cmp = compare_topological_sort_methods(g_cyclic_courses)
+    topo_parity = (
+        topo_dag_cmp["parity"]
+        and topo_cyc_cmp["parity"]
+        and (not topo_dag_cmp["kahn"]["has_cycle"])
+        and topo_cyc_cmp["kahn"]["has_cycle"]
+    )
+
     # 7. Deterministic scaling suite (oracle parity across sizes 10..100)
     scaling_benchmarks: list[dict[str, Any]] = []
     scaling_rng = rngs["scaling_suite"]
@@ -724,6 +958,7 @@ def run_benchmark_suite(seed: int = 42) -> dict[str, Any]:
         ),
         "negative_cycle_detected": neg_cycle_detected,
         "scaling_suite_parity": scaling_suite_ok,
+        "topological_sort_parity": topo_parity,
     }
 
     return {
@@ -778,6 +1013,10 @@ def run_benchmark_suite(seed: int = 42) -> dict[str, Any]:
                 "components": comp_single.to_dict(),
                 "dijkstra": d_single.to_dict(),
                 "kruskal_mst": kr_single.to_dict(),
+            },
+            "topological_sort": {
+                "dag_6_node": topo_dag_cmp,
+                "cyclic_4_node": topo_cyc_cmp,
             },
         },
     }

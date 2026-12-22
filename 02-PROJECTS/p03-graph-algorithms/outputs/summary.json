@@ -17,7 +17,8 @@
     "disconnected_forest_parity": true,
     "signed_bellman_ford_scipy_parity": true,
     "negative_cycle_detected": true,
-    "scaling_suite_parity": true
+    "scaling_suite_parity": true,
+    "topological_sort_parity": true
   },
   "scaling_benchmarks": [
     {
@@ -643,6 +644,52 @@
         "total_weight": 0.0,
         "is_spanning_tree": true,
         "component_count": 1
+      }
+    },
+    "topological_sort": {
+      "dag_6_node": {
+        "kahn": {
+          "algorithm": "kahn_bfs",
+          "has_cycle": false,
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visited_count": 6
+        },
+        "dfs": {
+          "algorithm": "dfs_3color",
+          "has_cycle": false,
+          "order": [
+            0,
+            2,
+            5,
+            1,
+            3,
+            4
+          ],
+          "visited_count": 6
+        },
+        "parity": true
+      },
+      "cyclic_4_node": {
+        "kahn": {
+          "algorithm": "kahn_bfs",
+          "has_cycle": true,
+          "order": [],
+          "visited_count": 0
+        },
+        "dfs": {
+          "algorithm": "dfs_3color",
+          "has_cycle": true,
+          "order": [],
+          "visited_count": 0
+        },
+        "parity": true
       }
     }
   }
